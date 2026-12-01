@@ -20,11 +20,12 @@ APP  = $(FW)/App
 SRC_test_mpu6050   = $(DEV)/mpu6050.c doubles/fake_i2c.c
 SRC_test_w25q      = $(DEV)/w25q.c doubles/mock_spi.c
 SRC_test_app_logic = $(APP)/servo_map.c $(APP)/attitude.c $(APP)/cli.c
+SRC_test_lab3      = $(APP)/perf.c $(APP)/evlog.c $(APP)/traj.c
 SRC_test_selftest  = $(APP)/selftest.c $(APP)/attitude.c $(APP)/servo_map.c \
                      $(DEV)/mpu6050.c $(DEV)/w25q.c \
                      doubles/fake_i2c.c doubles/mock_spi.c doubles/fake_platform.c
 
-TESTS = test_mpu6050 test_w25q test_app_logic test_selftest
+TESTS = test_mpu6050 test_w25q test_app_logic test_selftest test_lab3
 
 all: run
 

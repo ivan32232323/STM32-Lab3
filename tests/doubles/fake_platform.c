@@ -39,3 +39,16 @@ const i2c_bus_t *plat_i2c_hw(void) { return fp.i2c_hw; }
 const i2c_bus_t *plat_i2c_sw(void) { return fp.i2c_sw; }
 const spi_dev_t *plat_flash_spi(void) { return fp.spi; }
 uint32_t plat_i2c_hw_last_error(void) { return fp.i2c_hw_err; }
+
+/* ЛР3 */
+uint32_t plat_cycles(void) { return fp.now_ms * 48000u; }
+uint32_t plat_us(void) { return fp.now_ms * 1000u; }
+void plat_uart_rx_irq(int on) { (void)on; }
+int  plat_uart_eol_stamp(uint32_t *cyc) { (void)cyc; return 0; }
+void plat_uart_stats(uart_stats_t *s) { memset(s, 0, sizeof *s); }
+int  plat_button_event(uint32_t *cyc, uint32_t *edges) { (void)cyc; (void)edges; return 0; }
+void plat_fixture(fixture_id_t f, int on) { (void)f; (void)on; }
+uint32_t plat_stack_used(void) { return 0; }
+uint32_t plat_stack_reserved(void) { return 1024; }
+void plat_heap(uint32_t *a, uint32_t *u, uint32_t *f) { *a = *u = *f = 0; }
+void plat_reset(void) { }

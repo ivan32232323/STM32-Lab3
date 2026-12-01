@@ -12,7 +12,7 @@ typedef struct {
   int      adc_fail, adc_reads;
   uint32_t servo[2];
   int      servo_stuck;
-  int      led, button, probe[2];
+  int      led, button, probe[3];
   const i2c_bus_t *i2c_hw, *i2c_sw;
   const spi_dev_t *spi;
   uint32_t i2c_hw_err;

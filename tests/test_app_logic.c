@@ -95,19 +95,35 @@ static void test_isqrt(void)
 
 static void test_cli_parse(void)
 {
-  TEST_ASSERT_EQUAL_INT(CMD_CAP_I2C, cli_parse("cap i2c").cmd);
-  TEST_ASSERT_EQUAL_INT(CMD_CAP_SPI, cli_parse("  cap   spi ").cmd);
-  cli_result_t r = cli_parse("cap pwm 1250");
-  TEST_ASSERT_EQUAL_INT(CMD_CAP_PWM, r.cmd);
-  TEST_ASSERT_EQUAL_INT32(1250, r.arg);
-  TEST_ASSERT_EQUAL_INT(CMD_UNKNOWN, cli_parse("cap pwm 99").cmd);     /* поза 500..2500 */
-  TEST_ASSERT_EQUAL_INT(CMD_UNKNOWN, cli_parse("cap pwm 12x").cmd);
-  TEST_ASSERT_EQUAL_INT(CMD_UNKNOWN, cli_parse("capi2c").cmd);
-  TEST_ASSERT_EQUAL_INT(CMD_UNKNOWN, cli_parse("i2c xx").cmd);
-  TEST_ASSERT_EQUAL_INT(CMD_I2C_SW, cli_parse("i2c sw").cmd);
-  TEST_ASSERT_EQUAL_INT(CMD_TEL, cli_parse("tel off").cmd);
+  cli_result_t r;
   TEST_ASSERT_EQUAL_INT(CMD_NONE, cli_parse("   ").cmd);
   TEST_ASSERT_EQUAL_INT(CMD_HELP, cli_parse("help").cmd);
+  TEST_ASSERT_EQUAL_INT(CMD_PING, cli_parse(" ping ").cmd);
+  TEST_ASSERT_EQUAL_INT(CMD_SELFTEST, cli_parse("st").cmd);
+  TEST_ASSERT_EQUAL_INT(CMD_RESET, cli_parse("reset").cmd);
+  r = cli_parse("mode");          TEST_ASSERT_EQUAL_INT(CMD_MODE, r.cmd); TEST_ASSERT_EQUAL_INT32(0, r.arg);
+  r = cli_parse("mode record");   TEST_ASSERT_EQUAL_INT(CMD_MODE, r.cmd); TEST_ASSERT_EQUAL_INT32(3, r.arg);
+  r = cli_parse("mode play");     TEST_ASSERT_EQUAL_INT32(4, r.arg);
+  TEST_ASSERT_EQUAL_INT(CMD_UNKNOWN, cli_parse("mode fly").cmd);
+  r = cli_parse("tel off");       TEST_ASSERT_EQUAL_INT(CMD_TEL, r.cmd); TEST_ASSERT_EQUAL_INT32(0, r.arg);
+  r = cli_parse("fault on");      TEST_ASSERT_EQUAL_INT(CMD_FAULT, r.cmd); TEST_ASSERT_EQUAL_INT32(1, r.arg);
+  TEST_ASSERT_EQUAL_INT(CMD_UNKNOWN, cli_parse("stim maybe").cmd);
+  r = cli_parse("btn test");      TEST_ASSERT_EQUAL_INT(CMD_BTN, r.cmd); TEST_ASSERT_EQUAL_INT32(1, r.arg);
+  r = cli_parse("uart poll");     TEST_ASSERT_EQUAL_INT(CMD_UART, r.cmd); TEST_ASSERT_EQUAL_INT32(0, r.arg);
+  r = cli_parse("i2c sw");        TEST_ASSERT_EQUAL_INT(CMD_I2C, r.cmd); TEST_ASSERT_EQUAL_INT32(1, r.arg);
+  r = cli_parse("stats reset");   TEST_ASSERT_EQUAL_INT(CMD_STATS, r.cmd); TEST_ASSERT_EQUAL_INT32(1, r.arg);
+  r = cli_parse("rate 250");      TEST_ASSERT_EQUAL_INT(CMD_RATE, r.cmd); TEST_ASSERT_EQUAL_INT32(250, r.arg);
+  TEST_ASSERT_EQUAL_INT(CMD_UNKNOWN, cli_parse("rate 300").cmd);      /* 1000 % 300 != 0 */
+  TEST_ASSERT_EQUAL_INT(CMD_UNKNOWN, cli_parse("rate 5").cmd);
+  r = cli_parse("telp 500");      TEST_ASSERT_EQUAL_INT(CMD_TELP, r.cmd); TEST_ASSERT_EQUAL_INT32(500, r.arg);
+  TEST_ASSERT_EQUAL_INT(CMD_UNKNOWN, cli_parse("telp 50").cmd);
+  r = cli_parse("dump sm");       TEST_ASSERT_EQUAL_INT(CMD_DUMP, r.cmd); TEST_ASSERT_EQUAL_INT32(1, r.arg);
+  r = cli_parse("erase 8 sm");    TEST_ASSERT_EQUAL_INT(CMD_ERASE, r.cmd); TEST_ASSERT_EQUAL_INT32(8 | CLI_SM_FLAG, r.arg);
+  r = cli_parse("erase 16");      TEST_ASSERT_EQUAL_INT32(16, r.arg);
+  TEST_ASSERT_EQUAL_INT(CMD_UNKNOWN, cli_parse("erase 17").cmd);
+  TEST_ASSERT_EQUAL_INT(CMD_UNKNOWN, cli_parse("erase 2 x").cmd);
+  TEST_ASSERT_EQUAL_INT(CMD_REC_CHECK, cli_parse("rec check").cmd);
+  TEST_ASSERT_EQUAL_INT(CMD_UNKNOWN, cli_parse("pingx").cmd);
 }
 
 static void test_cli_feed_line_and_overflow(void)

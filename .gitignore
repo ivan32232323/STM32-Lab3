@@ -13,3 +13,6 @@ wokwi.vcd
 __pycache__/
 *.gcda
 *.gcno
+firmware/build-*/
+*.su
+*.ci
