@@ -130,6 +130,8 @@ switch ($Name) {
     Cmd 'mode mirror' 500; Cmd 'reset' 6000; Cmd 'stats' 1500
     Cmd 'mode mirror' 300; Cmd 'fault on' 100; Cmd 'reset' 3000; Cmd 'mode mirror' 300; Cmd 'fault on' 100
     Wait 1500; Cmd 'fault off'; Wait 3000; Cmd 'stats' 1500 }
+  'E7B' {                  # 6.2 #7b: start the task FIRST, then start the simulator with bench-fixture bootHoldMs=1500
+    Pump 20000; Cmd 'mode mirror' 300; Wait 4000; Cmd 'stats' 1500 }
   'E8' {                   # 6.2 #8: MCU reset in the middle of a flash recording, then integrity check
     Base 'mirror'; Cmd 'mode record' 300; Wait 7300; Cmd 'reset' 6000; Cmd 'rec check' 500
     Cmd 'mode mirror' 300; Cmd 'mode record' 300; Wait 31000; Cmd 'rec check' 500 }

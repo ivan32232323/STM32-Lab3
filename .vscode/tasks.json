@@ -20,6 +20,26 @@
       }
     },
     {
+      "label": "LR3: E7B sensor not ready at boot (start BEFORE simulator)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\tools\\run_scenario.ps1",
+        "-Name",
+        "E7B"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
       "label": "LR3: S1 idle",
       "type": "shell",
       "command": "powershell",
