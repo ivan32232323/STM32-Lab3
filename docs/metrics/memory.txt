@@ -1,0 +1,116 @@
+# Пам'ять прошивки BUILD fw=b4e4441 cc=10.3.1 20210824 (release)
+
+## Заповнення регіонів (те саме, що -Wl,--print-memory-usage при збірці; тут — з ELF без перезбирання)
+FLASH: 31168 B of 32768 (95.12%)
+RAM:   7032 B of 12288 (57.23%) incl. reserved heap+stack
+
+## arm-none-eabi-size (text/data/bss)
+   text	   data	    bss	    dec	    hex	filename
+  30428	    740	   6300	  37468	   925c	firmware/build/firmware.elf
+
+## arm-none-eabi-size -A (секції)
+firmware/build/firmware.elf  :
+section               size        addr
+.isr_vector            192   134217728
+.text                26952   134217920
+.rodata               3236   134244872
+.ARM                    48   134248108
+.init_array              4   134248156
+.fini_array              4   134248160
+.data                  732   536870912
+.bss                  1688   536871644
+._user_heap_stack     4612   536873332
+Total               270215
+
+
+
+## За модулями (об'єктні файли без LTO, firmware/build-su; верхня оцінка, --gc-sections викине частину)
+    536	      5	      4	    545	    221	firmware/build-su/obj/Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal.o
+    545	      0	      0	    545	    221	firmware/build-su/obj/App/evlog.o
+    548	      0	      0	    548	    224	firmware/build-su/obj/Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.o
+    554	      0	      0	    554	    22a	firmware/build-su/obj/Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_cortex.o
+    588	      0	      0	    588	    24c	firmware/build-su/obj/Core/Src/stm32c0xx_hal_msp.o
+    673	      0	      0	    673	    2a1	firmware/build-su/obj/Devices/w25q.o
+    684	      0	     24	    708	    2c4	firmware/build-su/obj/Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash.o
+    744	      0	      0	    744	    2e8	firmware/build-su/obj/Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_gpio.o
+    754	      0	    508	   1262	    4ee	firmware/build-su/obj/Core/Src/main.o
+    804	      0	      0	    804	    324	firmware/build-su/obj/Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc_ex.o
+    932	      0	      0	    932	    3a4	firmware/build-su/obj/Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.o
+   1214	      0	      0	   1214	    4be	firmware/build-su/obj/App/perf.o
+   1275	      0	      0	   1275	    4fb	firmware/build-su/obj/App/cli.o
+   1340	      0	      0	   1340	    53c	firmware/build-su/obj/Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart_ex.o
+   1504	      0	      0	   1504	    5e0	firmware/build-su/obj/Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_dma.o
+   1620	      0	      0	   1620	    654	firmware/build-su/obj/Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_rcc.o
+   2148	      0	    204	   2352	    930	firmware/build-su/obj/Platform/platform.o
+   2470	      0	      0	   2470	    9a6	firmware/build-su/obj/App/selftest.o
+   4050	      0	      0	   4050	    fd2	firmware/build-su/obj/Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim_ex.o
+   4192	      0	      0	   4192	   1060	firmware/build-su/obj/Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc.o
+   6136	    624	    948	   7708	   1e1c	firmware/build-su/obj/App/app.o
+   6748	      0	      0	   6748	   1a5c	firmware/build-su/obj/Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_spi.o
+   8629	      0	      0	   8629	   21b5	firmware/build-su/obj/Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart.o
+  11320	      0	      0	  11320	   2c38	firmware/build-su/obj/Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_tim.o
+  13002	      0	      0	  13002	   32ca	firmware/build-su/obj/Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.o
+
+## 20 найбільших символів (LTO-збірка, десяткові байти)
+134240224 00000272 T __ieee754_atan2f
+134220164 00000360 t HAL_GPIO_Init
+536872848 00000396 b g_ev
+134223068 00000432 t spi_transfer
+134228620 00000460 T __divsi3
+134239644 00000512 T _svfiprintf_r
+134239644 00000512 T _svfprintf_r
+134222544 00000524 t HAL_SPI_TransmitReceive.constprop.0
+134238664 00000548 T _printf_i
+134242092 00000560 T __aeabi_fdiv
+134240672 00000584 T atanf
+134243004 00000588 T __aeabi_fmul
+536870936 00000608 d g_s
+134224864 00000652 t MX_TIM3_Init
+134218140 00000676 t plat_adc_read
+134241264 00000828 T __aeabi_fadd
+134220524 00000832 t MX_ADC1_Init
+134243592 00000860 T __aeabi_fsub
+134226796 00001468 t selftest_run.constprop.0.isra.0
+134229452 00007912 T main
+
+## Змінні в RAM (b/B = .bss, d/D = .data)
+536872208 00000008 b g_tilt
+536872192 00000016 b g_att
+536871660 00000032 b eolq
+536871872 00000036 b g_st
+536873276 00000040 B __malloc_current_mallinfo
+536871796 00000076 b htim3
+536871936 00000084 b g_jit
+536871548 00000096 d impure_data
+536871692 00000100 b hadc1
+536872088 00000100 b hspi1
+536872464 00000128 b rxq
+536872316 00000148 B huart2
+536872592 00000256 b g_page
+536872848 00000396 b g_ev
+536870936 00000608 d g_s
+
+## Статична оцінка стека (-fstack-usage, -fcallgraph-info)
+main                    1120 Б  main(104) -> app_main(392) -> selftest_run(240) -> st_emit(128) -> st_format(40) -> snprintf(216)
+SysTick_Handler           40 Б  SysTick_Handler(8) -> HAL_IncTick(32)
+EXTI4_15_IRQHandler       24 Б  EXTI4_15_IRQHandler(8) -> HAL_GPIO_EXTI_IRQHandler(16)
+USART2_IRQHandler         72 Б  USART2_IRQHandler(8) -> plat_uart_isr(16) -> plat_cycles(16) -> tick_read(32)
+HardFault_Handler          0 Б  HardFault_Handler(0)
+
+Оцінка: main 1120 + ISR (SysTick+EXTI+USART2, вкладено) 232 = 1352 Б
+Функції з динамічним кадром: немає
+Найбільші кадри: app_main=392, selftest_run=240, rec_check=136, st_emit=128, jit_format=120, dump_report=112, perf_format=104, main=104, HAL_I2C_IsDeviceReady=64, HAL_TIM_OnePulse_ConfigChannel=64
+
+## Найбільші кадри (.su)
+Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_i2c.h:638:19:HAL_I2C_IsDeviceReady	64	static
+Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_tim.h:2324:19:HAL_TIM_OnePulse_ConfigChannel	64	static
+Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_tim_ex.h:222:19:HAL_TIMEx_HallSensor_Init	64	static
+Platform/platform.c:144:6:plat_heap	64	static
+App/perf.c:53:5:perf_format	104	static
+Core/Src/main.c:35:5:main	104	static
+App/app.c:282:13:dump_report	112	static
+App/perf.c:101:5:jit_format	120	static
+App/selftest.c:17:6:st_emit	128	static
+App/app.c:169:13:rec_check	136	static
+App/selftest.c:166:5:selftest_run	240	static
+App/app.c:548:6:app_main	392	static

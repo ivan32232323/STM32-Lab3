@@ -7,9 +7,9 @@ ELF=firmware/build/firmware.elf
 OUT=docs/metrics/memory.txt
 {
   echo "# Пам'ять прошивки $(strings $ELF | grep -m1 'BUILD fw')"
-  echo; echo "## --print-memory-usage (лінкер, LTO -Os)"
+  echo; echo "## Заповнення регіонів (те саме, що -Wl,--print-memory-usage при збірці; тут — з ELF без перезбирання)"
   # без перезбирання (Wokwi перезапускає симуляцію при зміні ELF): лише читаємо ELF
-  arm-none-eabi-size -A $ELF | awk '/^\.isr_vector|^\.text|^\.rodata|^\.ARM|^\.init_array|^\.fini_array|^\.data/ {f+=$2} /^\.data|^\.bss|^\._user_heap_stack/ {r+=$2} END {printf "FLASH: %d B of 32768 (%.2f%%)\nRAM:   %d B of 12288 (%.2f%%) incl. reserved heap+stack\n", f, f*100/32768, r, r*100/12288}' 
+  arm-none-eabi-size -A $ELF | awk '$1 ~ /^\.(isr_vector|text|rodata|ARM|init_array|fini_array|data)$/ {f+=$2} $1 ~ /^\.(data|bss|_user_heap_stack)$/ {r+=$2} END {printf "FLASH: %d B of 32768 (%.2f%%)\nRAM:   %d B of 12288 (%.2f%%) incl. reserved heap+stack\n", f, f*100/32768, r, r*100/12288}'
   echo; echo "## arm-none-eabi-size (text/data/bss)"
   arm-none-eabi-size $ELF
   echo; echo "## arm-none-eabi-size -A (секції)"
