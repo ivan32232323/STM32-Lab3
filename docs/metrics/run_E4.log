@@ -1,0 +1,118 @@
+# host_ms=5 scenario=E4 started=2026-12-01T18:49:24 port=4000
+# host_ms=559 cmd: stats
+STAT name=loop n=109803 min_us=50.9 avg_us=121.5 max_us=3414881.4
+STAT name=ctrl n=574 min_us=3678.2 avg_us=3804.5 max_us=3880.9
+STAT name=imu_read n=574 min_us=1928.5 avg_us=1989.5 max_us=2005.2
+STAT name=fusion n=574 min_us=1618.3 avg_us=1670.3 max_us=1678.3
+STAT name=adc n=574 min_us=53.6 avg_us=56.0 max_us=57.3
+STAT name=cli n=412 min_us=657.5 avg_us=12396.4 max_us=3396681.4
+STAT name=tel n=13 min_us=9399.5 avg_us=9462.0 max_us=9475.0
+STAT name=evlog n=4 min_us=4580.8 avg_us=4786.3 max_us=4872.9
+STAT name=cmd_latency n=412 min_us=37.4 avg_us=18235.8 max_us=1356799.5
+STAT name=dump n=1 min_us=3392199.4 avg_us=3392199.4 max_us=3392199.4
+JIT name=ctrl n=573 period_us=20000 min_us=-4535.0 max_us=3381816.9 missed=190 over_tol=70 p99_le_us=5000
+HIST name=ctrl le50=405 le100=48 le250=3 le500=13 le1000=34 le2000=20 le5000=46 le10000=0 le20000=0 le50000=0 le100000=0 inf=4
+LOAD pct=20.0 max_pct=93.7
+CNT btn=437 btn_bounce=1603 i2c_err=0 imu_bad=0 flash_err=0 rx=130943 ore=0 ring_ovf=63554 ring_max=127 ev=638 ev_drop=0 tick_fix=15519
+STACK used=1288 reserved=4096
+HEAP arena=0 used=0 free=0
+CFG fw=b4e4441 mode=MIRROR rate_hz=50 telp=1000 btn=test evlog=1
+TEL;418;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;419;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=32.7
+# host_ms=2077 cmd: evlog on
+OK
+# host_ms=2383 cmd: stim off
+OK
+EVT t_us=419820137 name=stim arg=0
+# host_ms=2697 cmd: fault off
+OK
+EVT t_us=420142354 name=fault_sda arg=0
+TEL;420;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=3004 cmd: uart irq
+OK
+EVT t_us=420437038 name=uart_rx_mode arg=1
+# host_ms=3314 cmd: btn test
+OK
+# host_ms=3621 cmd: rate 50
+OK
+EVT t_us=421056353 name=rate arg=50
+# host_ms=3945 cmd: tel on
+OK
+TEL;421;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=21.0
+# host_ms=4255 cmd: telp 1000
+OK
+# host_ms=4567 cmd: mode mirror
+MODE;MIRROR
+OK
+EVT t_us=422003887 name=mode arg=1
+TEL;422;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.7
+TEL;423;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.7
+# host_ms=6899 cmd: stats reset
+TEL;424;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=7209 wait 5000 ms
+TEL;425;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.1
+TEL;426;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;427;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;428;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;429;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=12223 cmd: fault on
+OK
+EVT t_us=429648487 name=fault_sda arg=1
+ALARM;imu_lost;servo=neutral
+# host_ms=12526 wait 3000 ms
+TEL;430;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1500;imu=lost;load=20.0
+TEL;431;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1500;imu=lost;load=80.7
+TEL;432;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1500;imu=lost;load=99.5
+# host_ms=15540 cmd: fault off
+OK
+EVT t_us=429681036 name=imu_fail arg=-2
+EVT t_us=429781110 name=imu_lost arg=124656
+EVT t_us=432989424 name=fault_sda arg=0
+EVT t_us=432993739 name=imu_back arg=3337287
+# host_ms=15852 wait 5000 ms
+TEL;433;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=99.5
+TEL;434;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=66.4
+TEL;435;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;436;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;437;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=20856 cmd: fault on
+OK
+ALARM;imu_lost;servo=neutral
+TEL;438;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1500;imu=lost;load=20.0
+# host_ms=21171 wait 1000 ms
+TEL;439;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1500;imu=lost;load=32.0
+# host_ms=22197 cmd: fault off
+OK
+EVT t_us=438283570 name=fault_sda arg=1
+EVT t_us=438309035 name=imu_fail arg=-2
+EVT t_us=438409111 name=imu_lost arg=124717
+EVT t_us=439632433 name=fault_sda arg=0
+EVT t_us=439636746 name=imu_back arg=1352357
+# host_ms=22509 wait 3000 ms
+TEL;440;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=99.5
+TEL;441;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=36.8
+TEL;442;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=25521 cmd: stats
+STAT name=loop n=156489 min_us=50.9 avg_us=100.9 max_us=34811.1 bad=1
+STAT name=ctrl n=883 min_us=3796.0 avg_us=8241.5 max_us=27771.5
+STAT name=imu_read n=883 min_us=1999.0 avg_us=6758.7 max_us=24978.3
+STAT name=fusion n=698 min_us=677.8 avg_us=1673.4 max_us=1678.5
+STAT name=adc n=883 min_us=56.2 avg_us=56.2 max_us=57.4
+STAT name=cli n=5 min_us=566.5 avg_us=683.1 max_us=1137.2
+STAT name=tel n=19 min_us=9471.5 avg_us=9523.7 max_us=9665.1
+STAT name=evlog n=10 min_us=4551.6 avg_us=4766.0 max_us=5154.9
+STAT name=cmd_latency n=5 min_us=47.0 avg_us=5112.9 max_us=18340.9
+STAT name=imu_lost_react n=2 min_us=124656.3 avg_us=124686.8 max_us=124717.3
+JIT name=ctrl n=882 period_us=20000 min_us=-15643.4 max_us=14829.3 missed=0 over_tol=199 p99_le_us=10000
+HIST name=ctrl le50=670 le100=13 le250=0 le500=0 le1000=0 le2000=0 le5000=113 le10000=80 le20000=6 le50000=0 le100000=0 inf=0
+LOAD pct=20.0 max_pct=99.5
+CNT btn=437 btn_bounce=1603 i2c_err=185 imu_bad=0 flash_err=0 rx=131097 ore=0 ring_ovf=63554 ring_max=127 ev=653 ev_drop=0 tick_fix=16127
+STACK used=1288 reserved=4096
+HEAP arena=0 used=0 free=0
+CFG fw=b4e4441 mode=MIRROR rate_hz=50 telp=1000 btn=test evlog=1
+TEL;443;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=27027 cmd: rec check
+TEL;444;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=32.7
+REC pages=25 samples=1500 end=erased_end seconds_x10=300
+OK
+# host_ms=27540 done lines=94

@@ -1,0 +1,40 @@
+# host_ms=3 scenario=S2 started=2026-12-01T18:57:23 port=4000
+# host_ms=549 cmd: stats
+
+=== LR3 Motion-Mirroring Teleoperator: bare metal super loop ===
+BUILD fw=b4e4441 cc=10.3.1 20210824 (release)
+ST;BEGIN;lab3;INFO;sysclk=48000000;fmt=v1
+ST;I2C1;bus;INFO;soft-i2c;BOARD_I2C_HAL=0
+ST;MPU6050;who_am_i;PASS;0x68;0x68
+ST;MPU6050;init;PASS;ok;ok
+ST;MPU6050;burst14;PASS;ok;ok
+ST;MPU6050;accel_mg;INFO;-500,0,865;
+ST;MPU6050;accel_norm_mg;PASS;999;1000+-5%
+ST;MPU6050;temp_c;PASS;24.00;15..35
+ST;MPU6050;gyro_mdps;PASS;0,0,0;|w|<5dps
+ST;W25Q64;jedec_id;PASS;0xEF4017;0xEF4017
+ST;W25Q64;sector_erase;PASS;ok;ok
+ST;W25Q64;blank_check;PASS;all_FF;all_FF
+ST;W25Q64;page_program;PASS;ok;ok
+ST;W25Q64;readback;PASS;0/16_diff;0_diff
+ST;POT;adc_two_reads;PASS;2050,2050;|d|<=8LSB
+ST;SERVO_PAN;ccr_1000;PASS;1000;1000us
+ST;SERVO_PAN;ccr_2000;PASS;2000;2000us
+ST;BTN;idle_level;PASS;released;released
+ST;SUMMARY;all;PASS;pass=15 fail=0 warn=0;
+REC pages=0 samples=0 end=erased_end seconds_x10=0
+type 'help' for commands
+EVT t_us=1844 name=boot arg=1
+EVT t_us=298601 name=selftest_done arg=298
+EVT t_us=311712 name=rate arg=50
+EVT t_us=331746 name=adc_first_ok arg=331
+# host_ms=2085 cmd: evlog on
+OK
+# host_ms=2390 cmd: stim off
+OK
+EVT t_us=1015482 name=stim arg=0
+# host_ms=2701 cmd: fault off
+TEL;1;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=0.0
+OK
+EVT t_us=1326748 name=fault_sda arg=0
+# host_ms=3012 cmd: uart irq

@@ -1,0 +1,89 @@
+# host_ms=4 scenario=E7B started=2026-12-01T18:59:48 port=4000
+# host_ms=555 cmd: stats
+STAT name=loop n=884899 min_us=50.9 avg_us=54.0 max_us=9387.0
+STAT name=ctrl n=3188 min_us=133.9 avg_us=141.8 max_us=179.4
+STAT name=adc n=3188 min_us=55.9 avg_us=56.1 max_us=56.2
+STAT name=tel n=63 min_us=9201.0 avg_us=9297.6 max_us=9316.1
+STAT name=evlog n=4 min_us=3402.6 avg_us=4140.5 max_us=4744.8
+STAT name=cmd_latency n=1 min_us=22.8 avg_us=22.8 max_us=22.8
+JIT name=ctrl n=3187 period_us=20000 min_us=-67.3 max_us=65.5 missed=0 over_tol=0 p99_le_us=100
+HIST name=ctrl le50=2750 le100=437 le250=0 le500=0 le1000=0 le2000=0 le5000=0 le10000=0 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=1.6 max_pct=3.2
+CNT btn=0 btn_bounce=0 i2c_err=0 imu_bad=0 flash_err=0 rx=7 ore=0 ring_ovf=0 ring_max=1 ev=4 ev_drop=0 tick_fix=2740
+STACK used=1288 reserved=4096
+HEAP arena=0 used=0 free=0
+CFG fw=b4e4441 mode=MANUAL rate_hz=50 telp=1000 btn=mode evlog=1
+TEL;64;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=1.6
+
+=== LR3 Motion-Mirroring Teleoperator: bare metal super loop ===
+BUILD fw=b4e4441 cc=10.3.1 20210824 (release)
+ST;BEGIN;lab3;INFO;sysclk=48000000;fmt=v1
+ST;I2C1;bus;INFO;soft-i2c;BOARD_I2C_HAL=0
+ST;MPU6050;who_am_i;FAIL;0x00;0x68
+ST;W25Q64;jedec_id;PASS;0xEF4017;0xEF4017
+ST;W25Q64;sector_erase;PASS;ok;ok
+ST;W25Q64;blank_check;PASS;all_FF;all_FF
+ST;W25Q64;page_program;PASS;ok;ok
+ST;W25Q64;readback;PASS;0/16_diff;0_diff
+ST;POT;adc_two_reads;PASS;2050,2050;|d|<=8LSB
+ST;SERVO_PAN;ccr_1000;PASS;1000;1000us
+ST;SERVO_PAN;ccr_2000;PASS;2000;2000us
+ST;BTN;idle_level;PASS;released;released
+ST;SUMMARY;all;FAIL;pass=9 fail=1 warn=0;
+REC pages=0 samples=0 end=erased_end seconds_x10=0
+type 'help' for commands
+EVT t_us=1844 name=boot arg=1
+EVT t_us=271496 name=selftest_done arg=271
+EVT t_us=284608 name=rate arg=50
+EVT t_us=304638 name=adc_first_ok arg=304
+TEL;1;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=0.0
+TEL;2;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=3.2
+TEL;3;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=1.6
+TEL;4;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=1.6
+TEL;5;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=1.6
+TEL;6;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=1.6
+TEL;7;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=1.6
+TEL;8;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=1.6
+TEL;9;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=1.6
+TEL;10;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=1.6
+TEL;11;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=1.6
+TEL;12;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=1.6
+TEL;13;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=1.6
+TEL;14;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=1.6
+TEL;15;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=1.6
+TEL;16;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=1.6
+TEL;17;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=1.6
+TEL;18;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=1.6
+TEL;19;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=1.6
+TEL;20;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=none;load=1.6
+# host_ms=22090 cmd: mode mirror
+MODE;MIRROR
+OK
+EVT t_us=20707187 name=mode arg=1
+EVT t_us=20727656 name=imu_found arg=20724
+EVT t_us=20748038 name=imu_first_ok arg=20744
+# host_ms=22404 wait 4000 ms
+TEL;21;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=1.6
+TEL;22;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=13.6
+TEL;23;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;24;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=26406 cmd: stats
+STAT name=loop n=331739 min_us=51.2 avg_us=56.5 max_us=13293.7
+STAT name=ctrl n=1236 min_us=133.9 avg_us=781.2 max_us=3822.3
+STAT name=imu_read n=214 min_us=1999.1 avg_us=1999.1 max_us=1999.1
+STAT name=fusion n=214 min_us=1381.8 avg_us=1676.6 max_us=1678.3
+STAT name=adc n=1236 min_us=56.2 avg_us=56.2 max_us=56.2
+STAT name=cli n=1 min_us=1125.1 avg_us=1125.1 max_us=1125.1
+STAT name=tel n=24 min_us=9201.0 avg_us=9271.2 max_us=9357.4
+STAT name=evlog n=7 min_us=3402.6 avg_us=4351.9 max_us=5139.0
+STAT name=cmd_latency n=2 min_us=67.5 avg_us=570.1 max_us=1072.6
+JIT name=ctrl n=1235 period_us=20000 min_us=-67.3 max_us=65.5 missed=0 over_tol=0 p99_le_us=100
+HIST name=ctrl le50=1075 le100=160 le250=0 le500=0 le1000=0 le2000=0 le5000=0 le10000=0 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=20.0 max_pct=20.0
+CNT btn=0 btn_bounce=0 i2c_err=0 imu_bad=0 flash_err=0 rx=20 ore=0 ring_ovf=0 ring_max=1 ev=7 ev_drop=0 tick_fix=885
+STACK used=1288 reserved=4096
+HEAP arena=0 used=0 free=0
+CFG fw=b4e4441 mode=MIRROR rate_hz=50 telp=1000 btn=mode evlog=1
+TEL;25;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;26;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=31.5
+# host_ms=27912 done lines=83
