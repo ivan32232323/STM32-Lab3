@@ -37,9 +37,11 @@ $script:line = New-Object System.Text.StringBuilder
 $script:iac = 0          # telnet/RFC2217 parser state
 $script:lines = 0
 
+$stopFile = Join-Path $logDir 'STOP'
 function Pump([int]$ms) {
   $until = $sw.ElapsedMilliseconds + $ms
   do {
+    if (Test-Path $stopFile) { Note 'STOP file found - aborting'; $log.Close(); exit 2 }
     while ($stream.DataAvailable) {
       $n = $stream.Read($buf, 0, $buf.Length)
       for ($k = 0; $k -lt $n; $k++) {

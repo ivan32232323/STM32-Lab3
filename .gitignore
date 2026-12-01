@@ -17,3 +17,4 @@ __pycache__/
 firmware/build-*/
 *.su
 *.ci
+docs/metrics/STOP

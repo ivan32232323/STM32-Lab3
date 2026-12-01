@@ -102,8 +102,14 @@ $(BUILD_DIR)/%.hex: $(BUILD_DIR)/%.elf
 $(BUILD_DIR)/%.bin: $(BUILD_DIR)/%.elf
 	@$(CP) -O binary -S $< $@
 
+# ЛР3, п.5.4: статична оцінка стека. Окрема збірка без LTO (з LTO .su/.ci належать
+# тимчасовим ltrans-файлам), кадри функцій — .su, граф викликів — .ci (GCC ≥ 10).
+#   make stackinfo  ->  build-su/**/*.su, *.ci; аналіз: python3 ../tools/stack_static.py build-su
+stackinfo:
+	$(MAKE) BUILD_DIR=build-su OPT="-Os -fstack-usage -fcallgraph-info=su -Wstack-usage=256 -Wno-error=stack-usage=" all
+
 clean:
 	rm -rf $(BUILD_DIR)
 
-.PHONY: all clean
+.PHONY: all clean stackinfo
 -include $(shell find $(BUILD_DIR) -name '*.d' 2>/dev/null)
