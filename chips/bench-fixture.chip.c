@@ -12,6 +12,7 @@
  *  2) Відмова I²C. Поки FAULT = 1, SDA утримується в 0 (open-drain).
  *     bootHoldMs > 0 — SDA утримується з моменту старту (сенсор «ще не готовий»).
  *
+ * attr_init() повертає дескриптор атрибута, значення — attr_read() (проблема 3 у звіті).
  * Збірка: make -C chips (clang --target=wasm32, без libc).
  */
 #include "wokwi-api.h"
@@ -93,12 +94,12 @@ void chip_init(void)
   f->fault   = pin_init("FAULT", INPUT_PULLDOWN);
   f->stim    = pin_init("STIM", INPUT);
   f->sda     = pin_init("SDA", INPUT);
-  f->seed       = attr_init("seed", 20261201);
-  f->min_gap_ms = attr_init("minGapMs", 150);
-  f->max_gap_ms = attr_init("maxGapMs", 650);
-  f->press_ms   = attr_init("pressMs", 40);
-  f->bounce_n   = attr_init("bounceN", 3);
-  uint32_t boot_ms = attr_init("bootHoldMs", 0);
+  f->seed       = attr_read(attr_init("seed", 20261201));
+  f->min_gap_ms = attr_read(attr_init("minGapMs", 150));
+  f->max_gap_ms = attr_read(attr_init("maxGapMs", 650));
+  f->press_ms   = attr_read(attr_init("pressMs", 40));
+  f->bounce_n   = attr_read(attr_init("bounceN", 3));
+  uint32_t boot_ms = attr_read(attr_init("bootHoldMs", 0));
   if (!f->seed) f->seed = 1;
   const timer_config_t ts = { .callback = on_stim_timer, .user_data = f };
   f->t_stim = timer_init(&ts);
