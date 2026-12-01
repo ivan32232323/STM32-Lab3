@@ -9,6 +9,7 @@ build/
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+!.vscode/tasks.json
 wokwi.vcd
 __pycache__/
 *.gcda
