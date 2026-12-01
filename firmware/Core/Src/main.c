@@ -13,6 +13,7 @@
 
 /* USER CODE BEGIN Includes */
 #include "app.h"
+#include "platform_isr.h"
 /* USER CODE END Includes */
 
 ADC_HandleTypeDef  hadc1;
@@ -24,19 +25,26 @@ UART_HandleTypeDef huart2;
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 static void MX_USART2_UART_Init(void);
+#if BOARD_I2C_HAL
 static void MX_I2C1_Init(void);
+#endif
 static void MX_ADC1_Init(void);
 static void MX_TIM3_Init(void);
 static void MX_SPI1_Init(void);
 
 int main(void)
 {
+  /* USER CODE BEGIN 1 */
+  plat_stack_paint();         /* ЛР3: stack painting до будь-яких викликів */
+  /* USER CODE END 1 */
   HAL_Init();
   SystemClock_Config();
 
   MX_GPIO_Init();
   MX_USART2_UART_Init();
-  MX_I2C1_Init();
+#if BOARD_I2C_HAL
+  MX_I2C1_Init();             /* у формі B (BOARD_I2C_HAL=0) піни PB8/PB9 налаштовує bit-bang */
+#endif
   MX_ADC1_Init();
   MX_TIM3_Init();
   MX_SPI1_Init();
@@ -89,6 +97,7 @@ static void MX_USART2_UART_Init(void)
   if (HAL_UART_Init(&huart2) != HAL_OK) Error_Handler();
 }
 
+#if BOARD_I2C_HAL
 /* I2C1 Standard mode 100 кГц, TIMINGR розраховано в docs/pinout.md §5 */
 static void MX_I2C1_Init(void)
 {
@@ -105,6 +114,8 @@ static void MX_I2C1_Init(void)
   if (HAL_I2CEx_ConfigAnalogFilter(&hi2c1, I2C_ANALOGFILTER_ENABLE) != HAL_OK) Error_Handler();
   if (HAL_I2CEx_ConfigDigitalFilter(&hi2c1, 0) != HAL_OK) Error_Handler();
 }
+
+#endif
 
 /* ADC1: f_ADC = PCLK/2 = 24 МГц, t_conv = (39.5 + 12.5)/24 МГц = 2.17 мкс */
 static void MX_ADC1_Init(void)
@@ -195,25 +206,31 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
-  /* Початкові рівні: LED off, CS# high (flash не вибрано), проби low */
+  /* Початкові рівні: LED off, CS# high (flash не вибрано), проби й фікстура low */
   HAL_GPIO_WritePin(BOARD_LED_PORT, BOARD_LED_PIN, GPIO_PIN_RESET);
   HAL_GPIO_WritePin(BOARD_FLASH_CS_PORT, BOARD_FLASH_CS_PIN, GPIO_PIN_SET);
-  HAL_GPIO_WritePin(BOARD_PROBE_ADC_PORT, BOARD_PROBE_ADC_PIN, GPIO_PIN_RESET);
-  HAL_GPIO_WritePin(BOARD_PROBE_LOOP_PORT, BOARD_PROBE_LOOP_PIN, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, BOARD_PROBE_CTRL_PIN | BOARD_PROBE_EVT_PIN | BOARD_STIM_EN_PIN | BOARD_FAULT_SDA_PIN,
+                    GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(BOARD_PROBE_LONG_PORT, BOARD_PROBE_LONG_PIN, GPIO_PIN_RESET);
 
   g.Mode  = GPIO_MODE_OUTPUT_PP;
   g.Pull  = GPIO_NOPULL;
   g.Speed = GPIO_SPEED_FREQ_LOW;
-  g.Pin   = BOARD_LED_PIN;          HAL_GPIO_Init(BOARD_LED_PORT, &g);
-  g.Pin   = BOARD_PROBE_LOOP_PIN;   HAL_GPIO_Init(BOARD_PROBE_LOOP_PORT, &g);
-  g.Speed = GPIO_SPEED_FREQ_HIGH;   /* CS# і проба ADC — фронти мають бути чіткими на LA */
+  g.Pin   = BOARD_LED_PIN | BOARD_STIM_EN_PIN | BOARD_FAULT_SDA_PIN;
+  HAL_GPIO_Init(GPIOA, &g);
+  g.Speed = GPIO_SPEED_FREQ_HIGH;   /* CS# і службові проби — фронти мають бути чіткими на LA */
   g.Pin   = BOARD_FLASH_CS_PIN;     HAL_GPIO_Init(BOARD_FLASH_CS_PORT, &g);
-  g.Pin   = BOARD_PROBE_ADC_PIN;    HAL_GPIO_Init(BOARD_PROBE_ADC_PORT, &g);
+  g.Pin   = BOARD_PROBE_LONG_PIN;   HAL_GPIO_Init(BOARD_PROBE_LONG_PORT, &g);
+  g.Pin   = BOARD_PROBE_CTRL_PIN | BOARD_PROBE_EVT_PIN;
+  HAL_GPIO_Init(GPIOA, &g);
 
-  g.Mode  = GPIO_MODE_INPUT;
+  /* Кнопка: EXTI10 по спаду (натискання), pull-up. ISR лише ставить мітку часу. */
+  g.Mode  = GPIO_MODE_IT_FALLING;
   g.Pull  = GPIO_PULLUP;
   g.Speed = GPIO_SPEED_FREQ_LOW;
   g.Pin   = BOARD_BTN_PIN;          HAL_GPIO_Init(BOARD_BTN_PORT, &g);
+  HAL_NVIC_SetPriority(EXTI4_15_IRQn, BOARD_IRQ_PRIO_BTN, 0);
+  HAL_NVIC_EnableIRQ(EXTI4_15_IRQn);
 }
 
 void Error_Handler(void)

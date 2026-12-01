@@ -96,14 +96,27 @@ int w25q_page_program(const w25q_t *f, uint32_t addr, const uint8_t *data, size_
   return w25q_wait_ready(f, W25Q_TPP_MAX_US);
 }
 
-int w25q_sector_erase(const w25q_t *f, uint32_t addr)
+int w25q_sector_erase_start(const w25q_t *f, uint32_t addr)
 {
   if (!f || !f->spi) return BUS_ARG;
   int st = w25q_write_enable(f);
   if (st != BUS_OK) return st;
   uint8_t h[4];
   addr24(h, W25Q_CMD_SECTOR_ERASE, addr & ~(W25Q_SECTOR_SIZE - 1u));
-  st = xfer(f, h, 4, NULL, NULL, 0);
+  return xfer(f, h, 4, NULL, NULL, 0);
+}
+
+int w25q_sector_erase(const w25q_t *f, uint32_t addr)
+{
+  int st = w25q_sector_erase_start(f, addr);
   if (st != BUS_OK) return st;
   return w25q_wait_ready(f, W25Q_TSE_MAX_US);
+}
+
+int w25q_busy(const w25q_t *f, int *busy)
+{
+  uint8_t sr = 0xFF;
+  int st = w25q_read_sr1(f, &sr);
+  if (st == BUS_OK) *busy = (sr & W25Q_SR1_BUSY) != 0;
+  return st;
 }

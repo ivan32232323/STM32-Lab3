@@ -1,5 +1,5 @@
 ##########################################################################
-# firmware/Makefile — STM32C031C6 (Nucleo-C031C6 / Wokwi), ЛР2
+# firmware/Makefile — STM32C031C6 (Nucleo-C031C6 / Wokwi), ЛР3
 #
 # Шари (docs/architecture.md):
 #   Core/      CubeMX: init периферії, IRQ, main -> app_main()
@@ -34,7 +34,12 @@ CP = $(PREFIX)objcopy
 SZ = $(PREFIX)size
 
 MCU = -mcpu=cortex-m0plus -mthumb
-C_DEFS = -DUSE_HAL_DRIVER -DSTM32C031xx
+FW_GIT := $(shell git describe --always --dirty --abbrev=7 2>/dev/null || echo nogit)
+C_DEFS = -DUSE_HAL_DRIVER -DSTM32C031xx -DFW_GIT=\"$(FW_GIT)\"
+# Форма A (реальна плата): make BOARD_I2C_HAL=1 — апаратний I2C1 через HAL (+1.6 КБ flash)
+ifdef BOARD_I2C_HAL
+C_DEFS += -DBOARD_I2C_HAL=$(BOARD_I2C_HAL)
+endif
 
 OWN_INC = -ICore/Inc -IPlatform -IDevices -IApp
 SYS_INC = -isystem Drivers/STM32C0xx_HAL_Driver/Inc \

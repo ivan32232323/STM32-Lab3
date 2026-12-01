@@ -26,6 +26,14 @@
 #define BOARD_I2C_AF         GPIO_AF6_I2C1
 #define BOARD_I2C_TIMING     0x10805D88u  /* 100 кГц @ I2CCLK 48 МГц (CubeMX, tr=tf=100 нс), docs/pinout.md §5 */
 
+/* Апаратний I2C через HAL. У Wokwi модель I2C STM32C0 не тактує SCL у фазі
+ * читання (ЛР2, docs/captures/analysis.md §A1), тож працює лише bit-bang на тих
+ * самих пінах. ЛР3: HAL-гілка займає ~1.6 КБ flash, а 32 КБ C031 бракувало для
+ * вимірювального коду, тому для форми B (Wokwi) її вимкнено. Форма A: make BOARD_I2C_HAL=1. */
+#ifndef BOARD_I2C_HAL
+#define BOARD_I2C_HAL        0
+#endif
+
 /* SPI1 -> W25Q64 */
 #define BOARD_SPI_PORT       GPIOB
 #define BOARD_SPI_SCK_PIN    GPIO_PIN_3   /* AF0 SPI1_SCK    D3  / CN9-4      */
@@ -53,11 +61,25 @@
 #define BOARD_LED_PORT       GPIOA
 #define BOARD_LED_PIN        GPIO_PIN_5   /* LD4 (бортовий)  D13 / CN5-6      */
 #define BOARD_BTN_PORT       GPIOA
-#define BOARD_BTN_PIN        GPIO_PIN_10  /* вхід, pull-up   D2  / CN9-3      */
-#define BOARD_PROBE_ADC_PORT GPIOB
-#define BOARD_PROBE_ADC_PIN  GPIO_PIN_0   /* службовий вихід D10 / CN5-3      */
-#define BOARD_PROBE_LOOP_PORT GPIOA
-#define BOARD_PROBE_LOOP_PIN GPIO_PIN_9   /* службовий вихід D8  / CN5-1      */
+#define BOARD_BTN_PIN        GPIO_PIN_10  /* EXTI10 спад, pull-up D2 / CN9-3  */
+/* Службові виходи для LA (ЛР3, docs/pinout.md §1a) */
+#define BOARD_PROBE_LONG_PORT GPIOB
+#define BOARD_PROBE_LONG_PIN GPIO_PIN_0   /* довга операція  D10 / CN5-3  (у ЛР2 — PROBE_ADC) */
+#define BOARD_PROBE_CTRL_PORT GPIOA
+#define BOARD_PROBE_CTRL_PIN GPIO_PIN_9   /* ctrl_task 50 Гц D8  / CN5-1  (у ЛР2 — PROBE_LOOP) */
+#define BOARD_PROBE_EVT_PORT GPIOA
+#define BOARD_PROBE_EVT_PIN  GPIO_PIN_15  /* реакція кнопки  D7  / CN9-8      */
+
+/* Стендова фікстура (chips/bench-fixture): керуючі виходи */
+#define BOARD_STIM_EN_PORT   GPIOA
+#define BOARD_STIM_EN_PIN    GPIO_PIN_1   /* дозвіл генератора натискань A1 / CN8-2 */
+#define BOARD_FAULT_SDA_PORT GPIOA
+#define BOARD_FAULT_SDA_PIN  GPIO_PIN_4   /* «затиснути SDA на GND»     A2 / CN8-3 */
+
+/* Пріоритети NVIC (Cortex-M0+: 4 рівні, 0 — найвищий) */
+#define BOARD_IRQ_PRIO_UART  0u           /* байт кожні 87 мкс, буфер 1 байт       */
+#define BOARD_IRQ_PRIO_BTN   1u           /* лише мітка часу                        */
+                                          /* SysTick — 3 (TICK_INT_PRIORITY)        */
 
 /* Хендли периферії (визначені в Core/Src/main.c, CubeMX) */
 extern I2C_HandleTypeDef  hi2c1;

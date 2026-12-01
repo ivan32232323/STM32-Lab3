@@ -45,5 +45,9 @@ int w25q_read(const w25q_t *f, uint32_t addr, uint8_t *buf, size_t n);
 /* Не перетинає межу сторінки 256 Б (інакше адреса «загортається», розд. «Page Program») */
 int w25q_page_program(const w25q_t *f, uint32_t addr, const uint8_t *data, size_t n);
 int w25q_sector_erase(const w25q_t *f, uint32_t addr);
+/* Неблокувальний варіант (ЛР3, обхід «довгої операції» машиною станів):
+ * лише WREN + 20h; завершення перевіряє w25q_busy() у наступних ітераціях циклу. */
+int w25q_sector_erase_start(const w25q_t *f, uint32_t addr);
+int w25q_busy(const w25q_t *f, int *busy);              /* *busy = SR1.BUSY */
 
 #endif
