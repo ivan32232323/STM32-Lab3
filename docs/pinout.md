@@ -1,4 +1,4 @@
-# Pinout і схема підключення — ЛР2 (форма B, Wokwi)
+# Pinout і схема підключення — ЛР2/ЛР3 (форма B, Wokwi)
 
 Плата **NUCLEO-C031C6 (MB1717)**, МК **STM32C031C6T6**, корпус **LQFP48**. Документ достатній, щоб
 зібрати стенд без участі автора: кожен рядок таблиці має джерело і пояснення, чому саме цей пін.
@@ -55,6 +55,22 @@ CN10 непарні — внутрішній ряд, CN10-3 = PB8 тощо.
 
 Пристрої й піни в обох профілях однакові, різниться лише підключення щупів. Восьми каналів не вистачає на
 11 сигналів, тому записів два (див. `docs/captures/README.md`).
+
+## 1a. ЛР3: зміни розводки
+
+| Пін (Arduino) | Було в ЛР2 | Стало в ЛР3 | Навіщо |
+|---|---|---|---|
+| PA10 (D2) | GPIO in, pull-up | **EXTI10, спад**, pull-up | мітка часу натискання в ISR (затримка реакції) |
+| PA9 (D8) | PROBE_LOOP | **PROBE_CTRL** | межі ctrl_task на LA |
+| PB0 (D10) | PROBE_ADC | **PROBE_LONG** | довга операція (dump / erase / Page Program) |
+| PA15 (D7) | вільний | **PROBE_EVT** | початок реакції на кнопку |
+| PA1 (A1) | вільний | **STIM_EN** → фікстура | дозвіл генератора натискань (`stim on/off`) |
+| PA4 (A2) | вільний | **FAULT_SDA** → фікстура | утримання SDA на GND (`fault on/off`) |
+| PB8/PB9 | I2C1 AF6 (HAL) | bit-bang (`BOARD_I2C_HAL=0`) | HAL I2C у Wokwi C0 непрацездатний, flash 32 КБ |
+
+Фікстура `chips/bench-fixture` (Wokwi): STIM → D2 (open-drain, паралельно кнопці), SDA → D14 (open-drain).
+Логічний аналізатор: D0 CTRL, D1 EVT, D2 BTN, D3 LONG, D4 PWM_PAN, D5 UART_TX, D6 UART_RX, D7 SDA (профіль «SPI»
+для розкладу Page Program — `docs/captures/lab3/diagram-profile-SPI.json`). Перевірка: `python3 tools/check_pinout.py` (18 сигналів, 0 розбіжностей).
 
 ## 2. Адреси та ідентифікатори
 
