@@ -135,6 +135,9 @@ switch ($Name) {
   'E8' {                   # 6.2 #8: MCU reset in the middle of a flash recording, then integrity check
     Base 'mirror'; Cmd 'mode record' 300; Wait 7300; Cmd 'reset' 6000; Cmd 'rec check' 500
     Cmd 'mode mirror' 300; Cmd 'mode record' 300; Wait 31000; Cmd 'rec check' 500 }
+  'P' {                    # FR-11 playback + SPI profile of the LA (docs/captures/lab3/diagram-profile-SPI.json)
+    Base 'mirror'; Cmd 'mode record' 300; Wait 31000; Cmd 'rec check' 500; Cmd 'mode play' 300; Wait 33000
+    Cmd 'stats' 1500; Cmd 'mode mirror' 300; Final }
   'LA' {                   # short run for the logic-analyzer capture (stop the simulator afterwards)
     Base 'mirror'; Cmd 'mode record' 300; Wait 31000; Cmd 'mode mirror'; Cmd 'stats reset'; Cmd 'stim on'
     Cmd 'erase 8' 1000; Cmd 'dump' 2500; Cmd 'erase 8 sm' 1000; Wait 2000; Cmd 'fault on'; Wait 1000; Cmd 'fault off'; Wait 2000

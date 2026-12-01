@@ -20,6 +20,26 @@
       }
     },
     {
+      "label": "LR3: P playback + SPI LA profile",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\tools\\run_scenario.ps1",
+        "-Name",
+        "P"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
       "label": "LR3: E7B sensor not ready at boot (start BEFORE simulator)",
       "type": "shell",
       "command": "powershell",
@@ -280,7 +300,7 @@
       }
     },
     {
-      "label": "LR3: screenshot (no taskbar, 4 s delay)",
+      "label": "LR3: screenshot VS Code window (4 s)",
       "type": "shell",
       "command": "powershell",
       "args": [
@@ -290,7 +310,74 @@
         "-File",
         "${workspaceFolder}\\tools\\screenshot.ps1",
         "-Delay",
-        "4"
+        "4",
+        "-Process",
+        "Code",
+        "-Title",
+        "STM32-Lab3"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "never",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "LR3: screenshot PulseView window (10 s)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\tools\\screenshot.ps1",
+        "-Delay",
+        "10",
+        "-Process",
+        "pulseview"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "never",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "LR3: screenshot GitHub Desktop window (10 s)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\tools\\screenshot.ps1",
+        "-Delay",
+        "10",
+        "-Process",
+        "GitHubDesktop"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "never",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "LR3: screenshot whole screen without taskbar (10 s)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\tools\\screenshot.ps1",
+        "-Delay",
+        "10",
+        "-Mode",
+        "screen"
       ],
       "problemMatcher": [],
       "presentation": {

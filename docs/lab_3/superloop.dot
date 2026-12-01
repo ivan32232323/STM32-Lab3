@@ -1,0 +1,22 @@
+// Структура головного циклу ЛР3 (super loop з мітками часу). Рендер: dot -Tpng docs/lab_3/superloop.dot -o docs/lab_3/img/superloop.png
+digraph G {
+  rankdir=TB; fontname="DejaVu Sans"; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb"];
+  edge [fontname="DejaVu Sans", fontsize=9];
+  boot [label="main(): stack painting → HAL_Init → MX_*_Init\napp_main(): self-test (FR-08, 298 мс) → rec check → rate 50 Гц", fillcolor="#e8e8e8"];
+  it [label="ітерація: t_it = plat_cycles()", shape=ellipse, fillcolor="#ffffff"];
+  cli [label="1. cli_task — байти з кільця RX → рядок → команда\n(подія; STAT cli, cmd_latency)"];
+  btn [label="2. button_task — є мітка EXTI?\nантидребезг 20 мс → реакція FR-07 (EVT↑…↓)\n(подія; дедлайн 50 мс; STAT btn_latency)"];
+  ctrl [label="3. ctrl_task — настав t_next? (t_next += 20 мс)\nADC → IMU (I²C 2 мс) → fusion (1.7 мс) → серво\nRECORD: зразок → сторінка 256 Б → Page Program\nPLAYBACK: зразок зі сторінки   (CTRL↑…↓; JIT ctrl)", fillcolor="#dff0d8"];
+  lng [label="4. long_task — dump sm / erase sm:\nодин крок, якщо до ctrl ≥ 2 мс (LONG)"];
+  tel [label="5. tel_task — раз на 1 с рядок TEL (FR-10)\nблокувально 9.1–9.8 мс"];
+  ev [label="6. evlog_task — один рядок EVT, якщо до ctrl ≥ 5 мс"];
+  load [label="облік зайнятості (LOAD, вікно 1 с), STAT loop", shape=ellipse, fillcolor="#ffffff"];
+  boot -> it -> cli -> btn -> ctrl -> lng -> tel -> ev -> load -> it;
+  subgraph cluster_isr { label="Переривання (пріоритет: 0 — найвищий)"; style=dashed; fontsize=10;
+    u [label="USART2 (0): RXNE → кільце 128 Б,\nмітка кінця рядка, ORE/переповнення", fillcolor="#fbeee6"];
+    e [label="EXTI4_15 (1): PA10↓ → мітка plat_cycles()\nпершого фронту + лічильник фронтів", fillcolor="#fbeee6"];
+    s [label="SysTick (3): uwTick++ (1 мс)", fillcolor="#fbeee6"]; }
+  u -> cli [style=dashed, label="кільце"]; e -> btn [style=dashed, label="прапорець + мітка"];
+  long_ops [label="Блокувальні виклики всередині задач:\nSector Erase 46 мс · Page Program 8.7 мс · dump 3.41 с\nочікування шини I²C до 25 мс · TEL 9.4 мс · EVT 4–5 мс", shape=note, fillcolor="#fff6d5"];
+  ctrl -> long_ops [style=dotted, arrowhead=none]; cli -> long_ops [style=dotted, arrowhead=none];
+}
