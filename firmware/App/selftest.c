@@ -53,10 +53,13 @@ static void st_imu(selftest_ctx_t *x)
   uint8_t id = 0;
   x->imu.addr = MPU6050_ADDR_AD0_LOW;
 
-  /* 1) апаратний I2C1 */
+  /* 1) апаратний I2C1 (якщо зібрано з HAL I2C) */
   x->imu.bus = plat_i2c_hw();
-  int st = mpu6050_read_id(&x->imu, &id);
-  if (st != BUS_OK || id != MPU6050_WHO_AM_I_VALUE) {
+  int st = x->imu.bus ? mpu6050_read_id(&x->imu, &id) : BUS_ERROR;
+  if (!x->imu.bus) {
+    x->imu.bus = plat_i2c_sw();
+    st_emit(c, "I2C1", "bus", ST_INFO, "soft-i2c", "BOARD_I2C_HAL=0");
+  } else if (st != BUS_OK || id != MPU6050_WHO_AM_I_VALUE) {
     snprintf(v, sizeof v, "%s err=0x%02lX id=0x%02X", bus_err(st),
              (unsigned long)plat_i2c_hw_last_error(), id);
     st_emit(c, "I2C1", "hw_read", ST_WARN, v, "HAL_I2C_Mem_Read ok");
@@ -166,7 +169,7 @@ int selftest_run(selftest_ctx_t *x)
   memset(&x->counts, 0, sizeof x->counts);
   x->imu_ok = x->flash_ok = 0;
   snprintf(v, sizeof v, "sysclk=%lu", (unsigned long)plat_sysclk_hz());
-  st_emit(&x->counts, "BEGIN", "lab2", ST_INFO, v, "fmt=v1");
+  st_emit(&x->counts, "BEGIN", "lab3", ST_INFO, v, "fmt=v1");
   st_imu(x);
   st_flash(x);
   st_adc_pwm_gpio(x);

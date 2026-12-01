@@ -13,7 +13,8 @@ static const char *word(const char *s, const char *w)
   return s + n;
 }
 
-static int parse_uint(const char *s, int32_t *out)
+/* Ціле без знака на початку s; *rest — хвіст. 0 — немає числа або завелике. */
+static int parse_uint(const char *s, int32_t *out, const char **rest)
 {
   s = skip_ws(s);
   if (*s < '0' || *s > '9') return 0;
@@ -22,42 +23,94 @@ static int parse_uint(const char *s, int32_t *out)
     if (v > 100000) return 0;
     v = v * 10 + (*s++ - '0');
   }
-  if (*skip_ws(s) != '\0') return 0;
   *out = v;
+  *rest = s;
   return 1;
 }
 
 static int at_end(const char *t) { return t && *skip_ws(t) == '\0'; }
 
+/* «on|off» -> 1/0, -1 — інше */
+static int onoff(const char *t)
+{
+  if (at_end(word(t, "on"))) return 1;
+  if (at_end(word(t, "off"))) return 0;
+  return -1;
+}
+
+typedef struct { const char *w; cli_cmd_t cmd; } simple_t;
+static const simple_t SIMPLE[] = {
+  { "help", CMD_HELP }, { "st", CMD_SELFTEST }, { "ping", CMD_PING }, { "reset", CMD_RESET },
+};
+typedef struct { const char *w; cli_cmd_t cmd; } onoff_t;
+static const onoff_t ONOFF[] = {
+  { "tel", CMD_TEL }, { "fault", CMD_FAULT }, { "stim", CMD_STIM }, { "evlog", CMD_EVLOG },
+};
+/* команда з двома словами-варіантами: arg 0 / arg 1 */
+typedef struct { const char *w, *a0, *a1; cli_cmd_t cmd; } pair_t;
+static const pair_t PAIRS[] = {
+  { "btn", "mode", "test", CMD_BTN }, { "uart", "poll", "irq", CMD_UART }, { "i2c", "hw", "sw", CMD_I2C },
+};
+static const char *const MODES[] = { "manual", "mirror", "record", "play" };
+
 cli_result_t cli_parse(const char *line)
 {
   cli_result_t r = { CMD_UNKNOWN, 0 };
-  const char *t;
-  if (at_end(line))                        { r.cmd = CMD_NONE; return r; }
-  if (at_end(word(line, "help")))          { r.cmd = CMD_HELP; return r; }
-  if (at_end(word(line, "st")))            { r.cmd = CMD_SELFTEST; return r; }
-  if (at_end(word(line, "mode")))          { r.cmd = CMD_MODE; return r; }
-  if ((t = word(line, "i2c")) != NULL) {
-    if (at_end(word(t, "hw")))             { r.cmd = CMD_I2C_HW; return r; }
-    if (at_end(word(t, "sw")))             { r.cmd = CMD_I2C_SW; return r; }
-    return r;
-  }
-  if ((t = word(line, "tel")) != NULL) {
-    if (at_end(word(t, "on")))             { r.cmd = CMD_TEL; r.arg = 1; return r; }
-    if (at_end(word(t, "off")))            { r.cmd = CMD_TEL; r.arg = 0; return r; }
-    return r;
-  }
-  if ((t = word(line, "cap")) != NULL) {
-    const char *u;
-    if (at_end(word(t, "i2c")))            { r.cmd = CMD_CAP_I2C; return r; }
-    if (at_end(word(t, "nack")))           { r.cmd = CMD_CAP_NACK; return r; }
-    if (at_end(word(t, "spi")))            { r.cmd = CMD_CAP_SPI; return r; }
-    if (at_end(word(t, "adc")))            { r.cmd = CMD_CAP_ADC; return r; }
-    if ((u = word(t, "pwm")) != NULL) {
-      int32_t us;
-      if (parse_uint(u, &us) && us >= 500 && us <= 2500) { r.cmd = CMD_CAP_PWM; r.arg = us; }
+  const char *t, *rest;
+  int32_t v;
+  if (at_end(line)) { r.cmd = CMD_NONE; return r; }
+
+  for (unsigned i = 0; i < sizeof SIMPLE / sizeof SIMPLE[0]; i++)
+    if (at_end(word(line, SIMPLE[i].w))) { r.cmd = SIMPLE[i].cmd; return r; }
+
+  for (unsigned i = 0; i < sizeof ONOFF / sizeof ONOFF[0]; i++)
+    if ((t = word(line, ONOFF[i].w)) != NULL) {
+      int o = onoff(t);
+      if (o >= 0) { r.cmd = ONOFF[i].cmd; r.arg = o; }
       return r;
     }
+
+  for (unsigned i = 0; i < sizeof PAIRS / sizeof PAIRS[0]; i++)
+    if ((t = word(line, PAIRS[i].w)) != NULL) {
+      if (at_end(word(t, PAIRS[i].a0)))      { r.cmd = PAIRS[i].cmd; r.arg = 0; }
+      else if (at_end(word(t, PAIRS[i].a1))) { r.cmd = PAIRS[i].cmd; r.arg = 1; }
+      return r;
+    }
+
+  if ((t = word(line, "mode")) != NULL) {
+    if (at_end(t)) { r.cmd = CMD_MODE; return r; }
+    for (unsigned i = 0; i < 4; i++)
+      if (at_end(word(t, MODES[i]))) { r.cmd = CMD_MODE; r.arg = (int32_t)i + 1; return r; }
+    return r;
+  }
+  if ((t = word(line, "stats")) != NULL) {
+    if (at_end(t)) { r.cmd = CMD_STATS; return r; }
+    if (at_end(word(t, "reset"))) { r.cmd = CMD_STATS; r.arg = 1; }
+    return r;
+  }
+  if ((t = word(line, "telp")) != NULL) {
+    if (parse_uint(t, &v, &rest) && at_end(rest) && v >= 100 && v <= 10000) { r.cmd = CMD_TELP; r.arg = v; }
+    return r;
+  }
+  if ((t = word(line, "rate")) != NULL) {
+    if (parse_uint(t, &v, &rest) && at_end(rest) && v >= 10 && v <= 1000 && 1000 % v == 0) { r.cmd = CMD_RATE; r.arg = v; }
+    return r;
+  }
+  if ((t = word(line, "dump")) != NULL) {
+    if (at_end(t)) { r.cmd = CMD_DUMP; return r; }
+    if (at_end(word(t, "sm"))) { r.cmd = CMD_DUMP; r.arg = 1; }
+    return r;
+  }
+  if ((t = word(line, "erase")) != NULL) {
+    if (parse_uint(t, &v, &rest) && v >= 1 && v <= 16) {
+      if (at_end(rest)) { r.cmd = CMD_ERASE; r.arg = v; }
+      else if (at_end(word(rest, "sm"))) { r.cmd = CMD_ERASE; r.arg = v | CLI_SM_FLAG; }
+    }
+    return r;
+  }
+  if ((t = word(line, "rec")) != NULL) {
+    if (at_end(word(t, "check"))) r.cmd = CMD_REC_CHECK;
+    return r;
   }
   return r;
 }
