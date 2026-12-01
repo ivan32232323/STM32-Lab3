@@ -29,6 +29,14 @@
  */
 static uint8_t *__sbrk_heap_end = NULL;
 
+/* ЛР3: розмір heap, виділеного через _sbrk (те саме, що mallinfo().arena). mallinfo() у збірці newlib
+ * з Ubuntu лежить в одному об'єкті з malloc_stats() -> fiprintf() і тягне FILE-stdio (+6 КБ flash). */
+extern uint8_t _end;
+uint32_t sysmem_heap_arena(void)
+{
+  return __sbrk_heap_end ? (uint32_t)(__sbrk_heap_end - &_end) : 0u;
+}
+
 /**
  * @brief _sbrk() allocates memory to the newlib heap and is used by malloc
  *        and others from the C library

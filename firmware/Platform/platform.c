@@ -5,7 +5,6 @@
 #include "platform.h"
 #include "platform_isr.h"
 #include "board.h"
-#include <malloc.h>
 #include <stdio.h>
 
 /* ------------------------------------------------------------------ час */
@@ -141,10 +140,11 @@ uint32_t plat_stack_used(void)
 }
 uint32_t plat_stack_reserved(void) { return (uint32_t)&_Min_Stack_Size; }
 
+uint32_t sysmem_heap_arena(void);               /* Core/Src/sysmem.c */
 void plat_heap(uint32_t *arena, uint32_t *used, uint32_t *free_b)
 {
-  struct mallinfo mi = mallinfo();
-  *arena = (uint32_t)mi.arena; *used = (uint32_t)mi.uordblks; *free_b = (uint32_t)mi.fordblks;
+  /* Без mallinfo(): див. sysmem_heap_arena(). used — верхня межа (усе виділене через _sbrk) */
+  *arena = sysmem_heap_arena(); *used = *arena; *free_b = 0;
 }
 
 void plat_reset(void) { NVIC_SystemReset(); }
