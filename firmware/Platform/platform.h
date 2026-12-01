@@ -31,6 +31,8 @@ uint32_t plat_sysclk_hz(void);
 uint32_t plat_cycles(void);
 /* Мікросекунди від старту, 32 біти: переповнення кожні 71.6 хв (лог EVT t_us) */
 uint32_t plat_us(void);
+/* Скільки разів спрацював захист монотонності лічильника (діагностика) */
+uint32_t plat_tick_fixes(void);
 
 /* UART (VCP) */
 void plat_puts(const char *s);

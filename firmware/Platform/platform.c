@@ -18,12 +18,22 @@ uint32_t plat_sysclk_hz(void)       { return HAL_RCC_GetSysClockFreq(); }
  * уже перезавантажився, але переривання ще не обслужене (PENDSTSET), а VAL
  * встиг стати великим, — додаємо пропущену мілісекунду. Ціна виклику ≈ 40 тактів
  * (виміряно: STAT name=perf_cost, docs/metrics/). */
+static volatile uint32_t tick_last, tick_fixes;
+
 static inline void tick_read(uint32_t *ms, uint32_t *sub)
 {
   uint32_t pm = __get_PRIMASK();
   __disable_irq();
   uint32_t m = uwTick, v = SysTick->VAL, load = SysTick->LOAD;
   if ((SCB->ICSR & SCB_ICSR_PENDSTSET_Msk) && v > (load >> 1)) m++;
+  /* Захист монотонності. Виміряно в ЛР3 (docs/lab3-report.md, проблема 2): у Wokwi
+   * трапляються читання, коли VAL уже перезавантажився, а uwTick ще ні і PENDSTSET
+   * не видно, — значення «відстрибує» назад на 1 мс. Якщо нове значення менше за
+   * попереднє менш ніж на період SysTick — це саме такий випадок: додаємо 1 мс. */
+  uint32_t c = m * (load + 1u) + (load - v);
+  int32_t d = (int32_t)(c - tick_last);
+  if (d < 0 && d > -(int32_t)(load + 1u)) { m++; c += load + 1u; tick_fixes++; }
+  tick_last = c;
   __set_PRIMASK(pm);
   *ms = m;
   *sub = load - v;                /* тактів від початку поточної мілісекунди */
@@ -35,6 +45,8 @@ uint32_t plat_cycles(void)
   tick_read(&ms, &sub);
   return ms * (SysTick->LOAD + 1u) + sub;   /* mod 2^32 — узгоджено для різниць */
 }
+
+uint32_t plat_tick_fixes(void) { return tick_fixes; }
 
 uint32_t plat_us(void)
 {

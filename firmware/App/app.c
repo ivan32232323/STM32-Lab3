@@ -34,7 +34,7 @@
 #define DEBOUNCE_MS      20u      /* FR-07 */
 #define REPROBE_MS       500u     /* повторний пошук IMU, якщо його не було на старті */
 #define CTRL_TOL_US      1000u    /* FR-04 / план тестування: період 20 ± 1 мс */
-#define EVLOG_SLACK_US   4000u    /* рядок EVT ≈ 3.5 мс — лише якщо до ctrl ≥ 4 мс */
+#define EVLOG_SLACK_US   5000u    /* рядок EVT 3.4…4.7 мс (виміряно, STAT evlog) — лише якщо до ctrl ≥ 5 мс */
 #define DUMP_SLACK_US    2000u    /* рядок D; ≈ 1.4 мс */
 #define SCRATCH_BASE     0x020000u /* область для «erase n» — окремо від траєкторії */
 
@@ -371,10 +371,11 @@ static void print_stats(void)
   snprintf(l, sizeof l, "LOAD pct=%lu.%lu max_pct=%lu.%lu\r\n", (unsigned long)(g_load_x10 / 10), (unsigned long)(g_load_x10 % 10),
            (unsigned long)(g_load_max_x10 / 10), (unsigned long)(g_load_max_x10 % 10));
   say(l);
-  snprintf(l, sizeof l, "CNT btn=%lu btn_bounce=%lu i2c_err=%lu imu_bad=%lu flash_err=%lu rx=%lu ore=%lu ring_ovf=%lu ring_max=%lu ev=%lu ev_drop=%lu\r\n",
+  snprintf(l, sizeof l, "CNT btn=%lu btn_bounce=%lu i2c_err=%lu imu_bad=%lu flash_err=%lu rx=%lu ore=%lu ring_ovf=%lu ring_max=%lu ev=%lu ev_drop=%lu tick_fix=%lu\r\n",
            (unsigned long)g_btn_count, (unsigned long)g_btn_bounce, (unsigned long)g_i2c_err, (unsigned long)g_imu_bad,
            (unsigned long)g_flash_err, (unsigned long)u.rx_bytes, (unsigned long)u.ore, (unsigned long)u.ring_ovf,
-           (unsigned long)u.ring_max, (unsigned long)g_ev.total, (unsigned long)g_ev.dropped);
+           (unsigned long)u.ring_max, (unsigned long)g_ev.total, (unsigned long)g_ev.dropped,
+           (unsigned long)plat_tick_fixes());
   say(l);
   uint32_t a, b, c;
   plat_heap(&a, &b, &c);

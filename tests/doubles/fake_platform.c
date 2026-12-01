@@ -52,3 +52,4 @@ uint32_t plat_stack_used(void) { return 0; }
 uint32_t plat_stack_reserved(void) { return 1024; }
 void plat_heap(uint32_t *a, uint32_t *u, uint32_t *f) { *a = *u = *f = 0; }
 void plat_reset(void) { }
+uint32_t plat_tick_fixes(void) { return 0; }
