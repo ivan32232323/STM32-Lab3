@@ -6,6 +6,7 @@
 #include "platform_isr.h"
 #include "board.h"
 #include <malloc.h>
+#include <stdio.h>
 
 /* ------------------------------------------------------------------ час */
 uint32_t plat_millis(void)          { return HAL_GetTick(); }
@@ -20,6 +21,36 @@ uint32_t plat_sysclk_hz(void)       { return HAL_RCC_GetSysClockFreq(); }
  * (виміряно: STAT name=perf_cost, docs/metrics/). */
 static volatile uint32_t tick_last, tick_fixes;
 
+#ifdef DIAG_TICK
+/* Діагностична збірка (make DIAG_TICK=1): записати сирі читання, коли «сирий»
+ * лічильник іде назад, і вивести їх (docs/metrics/debug/). */
+typedef struct { uint32_t m, v, p, pm, pv, pp, t; } diag_t;
+static diag_t diag[8];
+static uint32_t diag_n, diag_total, dpm, dpv, dpp, dpc, diag_calls;
+static void diag_raw(uint32_t m, uint32_t v, uint32_t p, uint32_t c)
+{
+  diag_calls++;
+  if (diag_calls > 1 && (int32_t)(c - dpc) < 0) {
+    diag_total++;
+    if (diag_n < 8) { diag_t x = { m, v, p, dpm, dpv, dpp, (uint32_t)(dpc - c) }; diag[diag_n++] = x; }
+  }
+  dpm = m; dpv = v; dpp = p; dpc = c;
+}
+void plat_tick_diag(void)
+{
+  char l[120];
+  for (uint32_t i = 0; i < diag_n; i++) {
+    snprintf(l, sizeof l, "DIAG i=%lu ms=%lu val=%lu pend=%lu | prev ms=%lu val=%lu pend=%lu | back_cyc=%lu\r\n",
+             (unsigned long)i, (unsigned long)diag[i].m, (unsigned long)diag[i].v, (unsigned long)diag[i].p,
+             (unsigned long)diag[i].pm, (unsigned long)diag[i].pv, (unsigned long)diag[i].pp, (unsigned long)diag[i].t);
+    plat_puts(l);
+  }
+  snprintf(l, sizeof l, "DIAG total_back=%lu calls=%lu\r\n", (unsigned long)diag_total, (unsigned long)diag_calls);
+  plat_puts(l);
+  diag_n = 0;
+}
+#endif
+
 static inline void tick_read(uint32_t *ms, uint32_t *sub)
 {
   uint32_t pm = __get_PRIMASK();
@@ -33,6 +64,9 @@ static inline void tick_read(uint32_t *ms, uint32_t *sub)
   uint32_t c = m * (load + 1u) + (load - v);
   int32_t d = (int32_t)(c - tick_last);
   if (d < 0 && d > -(int32_t)(load + 1u)) { m++; c += load + 1u; tick_fixes++; }
+#ifdef DIAG_TICK
+  diag_raw(m, v, (uint32_t)d, c);                  /* після виправлення: чи лишились кроки назад */
+#endif
   tick_last = c;
   __set_PRIMASK(pm);
   *ms = m;

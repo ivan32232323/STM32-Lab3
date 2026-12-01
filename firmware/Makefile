@@ -37,6 +37,9 @@ MCU = -mcpu=cortex-m0plus -mthumb
 FW_GIT := $(shell git describe --always --dirty --abbrev=7 2>/dev/null || echo nogit)
 C_DEFS = -DUSE_HAL_DRIVER -DSTM32C031xx -DFW_GIT=\"$(FW_GIT)\"
 # Форма A (реальна плата): make BOARD_I2C_HAL=1 — апаратний I2C1 через HAL (+1.6 КБ flash)
+ifdef DIAG_TICK
+C_DEFS += -DDIAG_TICK
+endif
 ifdef BOARD_I2C_HAL
 C_DEFS += -DBOARD_I2C_HAL=$(BOARD_I2C_HAL)
 endif

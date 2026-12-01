@@ -20,6 +20,7 @@ typedef struct {
   const char *name;
   uint32_t count, min, max;   /* такти */
   uint64_t sum;
+  uint32_t bad;               /* відкинуті «від'ємні» інтервали (≥ 2^31 тактів) — див. perf_add */
 } perf_stat_t;
 
 void perf_reset(perf_stat_t *s);

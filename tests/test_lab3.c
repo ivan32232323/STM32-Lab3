@@ -21,6 +21,11 @@ static void test_perf_min_avg_max_and_format(void)
   char b[96];
   perf_format(b, sizeof b, &s, MHZ);
   TEST_ASSERT_EQUAL_STRING("STAT name=imu n=3 min_us=180.0 avg_us=261.7 max_us=410.0\r\n", b);
+  perf_add(&s, 0xFFFFF000u);                  /* «крок назад» лічильника */
+  TEST_ASSERT_EQUAL_UINT32(3, s.count);
+  TEST_ASSERT_EQUAL_UINT32(1, s.bad);
+  perf_format(b, sizeof b, &s, MHZ);
+  TEST_ASSERT_EQUAL_STRING("STAT name=imu n=3 min_us=180.0 avg_us=261.7 max_us=410.0 bad=1\r\n", b);
   perf_reset(&s);
   TEST_ASSERT_EQUAL_UINT32(0, s.count);
   TEST_ASSERT_EQUAL_STRING("imu", s.name);

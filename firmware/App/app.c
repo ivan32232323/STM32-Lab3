@@ -425,7 +425,12 @@ static void handle(cli_result_t r)
   case CMD_TEL: g_tel = (int)r.arg; break;
   case CMD_TELP: g_telp = (uint32_t)r.arg; break;
   case CMD_RATE: set_rate((uint32_t)r.arg); break;
-  case CMD_STATS: if (r.arg) stats_reset(); else print_stats(); break;
+  case CMD_STATS:
+    if (r.arg) stats_reset(); else print_stats();
+#ifdef DIAG_TICK
+    { extern void plat_tick_diag(void); plat_tick_diag(); }
+#endif
+    break;
   case CMD_PING:
     snprintf(l, sizeof l, "PONG t_us=%lu\r\n", (unsigned long)plat_us());
     say(l);

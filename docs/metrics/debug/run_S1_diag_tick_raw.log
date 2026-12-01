@@ -1,0 +1,155 @@
+# host_ms=5 scenario=S1 started=2026-12-01T18:33:05 port=4000
+# host_ms=560 cmd: stats
+STAT name=loop n=204132 min_us=65.7 avg_us=69.7 max_us=9211.6
+STAT name=ctrl n=941 min_us=153.4 avg_us=154.5 max_us=197.9
+STAT name=adc n=941 min_us=61.4 avg_us=61.4 max_us=61.4
+STAT name=tel n=18 min_us=9012.7 avg_us=9067.0 max_us=9121.6
+STAT name=evlog n=4 min_us=3407.8 avg_us=4143.9 max_us=4750.7
+STAT name=cmd_latency n=1 min_us=110.8 avg_us=110.8 max_us=110.8
+JIT name=ctrl n=940 period_us=20000 min_us=-88.0 max_us=47.8 missed=0 over_tol=0 p99_le_us=100
+HIST name=ctrl le50=872 le100=68 le250=0 le500=0 le1000=0 le2000=0 le5000=0 le10000=0 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=1.6 max_pct=3.3
+CNT btn=0 btn_bounce=0 i2c_err=0 imu_bad=0 flash_err=0 rx=7 ore=0 ring_ovf=0 ring_max=2 ev=4 ev_drop=0 tick_fix=675
+STACK used=1312 reserved=4096
+HEAP arena=0 used=0 free=0
+CFG fw=dc1a281-dirty mode=MANUAL rate_hz=50 telp=1000 btn=mode evlog=1
+DIAG i=0 ms=331 val=47927 pend=0 | prev ms=331 val=1067 pend=0 | back_cyc=46860
+DIAG i=1 ms=353 val=47939 pend=0 | prev ms=353 val=1319 pend=0 | back_cyc=46620
+DIAG i=2 ms=356 val=47939 pend=0 | prev ms=356 val=1319 pend=0 | back_cyc=46620
+DIAG i=3 ms=359 val=47939 pend=0 | prev ms=359 val=1319 pend=0 | back_cyc=46620
+DIAG i=4 ms=362 val=47939 pend=0 | prev ms=362 val=1319 pend=0 | back_cyc=46620
+DIAG i=5 ms=442 val=47927 pend=0 | prev ms=442 val=1043 pend=0 | back_cyc=46884
+DIAG i=6 ms=445 val=47939 pend=0 | prev ms=445 val=1055 pend=0 | back_cyc=46884
+DIAG i=7 ms=448 val=47939 pend=0 | prev ms=448 val=1055 pend=0 | back_cyc=46884
+DIAG total_back=675 calls=819537
+TEL;19;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=1.6
+TEL;20;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=19.8
+# host_ms=2108 cmd: evlog on
+OK
+# host_ms=2413 cmd: stim off
+OK
+EVT t_us=20989170 name=stim arg=0
+# host_ms=2724 cmd: fault off
+OK
+EVT t_us=21306089 name=fault_sda arg=0
+TEL;21;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=1.7
+# host_ms=3034 cmd: uart irq
+OK
+EVT t_us=21611614 name=uart_rx_mode arg=1
+# host_ms=3344 cmd: btn test
+OK
+# host_ms=3653 cmd: rate 50
+OK
+EVT t_us=22227854 name=rate arg=50
+TEL;22;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.6
+# host_ms=3961 cmd: tel on
+OK
+# host_ms=4270 cmd: telp 1000
+OK
+# host_ms=4579 cmd: mode manual
+MODE;MANUAL
+OK
+EVT t_us=23157029 name=mode arg=0
+TEL;23;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.7
+TEL;24;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.3
+TEL;25;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=1.6
+# host_ms=6892 cmd: stats reset
+DIAG i=0 ms=19404 val=47939 pend=0 | prev ms=19404 val=887 pend=0 | back_cyc=47052
+DIAG i=1 ms=19407 val=47939 pend=0 | prev ms=19407 val=887 pend=0 | back_cyc=47052
+DIAG i=2 ms=19481 val=47927 pend=0 | prev ms=19481 val=1043 pend=0 | back_cyc=46884
+DIAG i=3 ms=19512 val=47927 pend=0 | prev ms=19512 val=875 pend=0 | back_cyc=47052
+DIAG i=4 ms=19515 val=47927 pend=0 | prev ms=19515 val=875 pend=0 | back_cyc=47052
+DIAG i=5 ms=19518 val=47927 pend=0 | prev ms=19518 val=875 pend=0 | back_cyc=47052
+DIAG i=6 ms=19521 val=47927 pend=0 | prev ms=19521 val=875 pend=0 | back_cyc=47052
+DIAG i=7 ms=19524 val=47939 pend=0 | prev ms=19524 val=887 pend=0 | back_cyc=47052
+DIAG total_back=943 calls=1084935
+# host_ms=7200 cmd: stim on
+OK
+EVT t_us=25768373 name=stim arg=1
+# host_ms=7514 wait 60000 ms
+EVT t_us=26073104 name=btn_press arg=1083
+TEL;26;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=1.6
+EVT t_us=26752793 name=btn_press arg=1077
+TEL;27;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=10.3
+EVT t_us=27380423 name=btn_press arg=1114
+EVT t_us=27970648 name=btn_press arg=85
+EVT t_us=28302713 name=btn_press arg=1063
+TEL;28;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.0
+EVT t_us=28839252 name=btn_press arg=68
+TEL;29;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.9
+EVT t_us=29498227 name=btn_press arg=62
+EVT t_us=29747033 name=btn_press arg=84
+EVT t_us=30073102 name=btn_press arg=94
+TEL;30;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.1
+EVT t_us=30695146 name=btn_press arg=1084
+EVT t_us=31221495 name=btn_press arg=69
+TEL;31;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=3.0
+EVT t_us=31470493 name=btn_press arg=78
+EVT t_us=31684323 name=btn_press arg=26
+EVT t_us=31936605 name=btn_press arg=42
+EVT t_us=32195620 name=btn_press arg=1114
+TEL;32;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.5
+EVT t_us=32615525 name=btn_press arg=107
+EVT t_us=33043866 name=btn_press arg=60
+TEL;33;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=3.4
+EVT t_us=33369839 name=btn_press arg=42
+EVT t_us=33759300 name=btn_press arg=1059
+EVT t_us=34215232 name=btn_press arg=68
+TEL;34;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.6
+EVT t_us=34881559 name=btn_press arg=94
+EVT t_us=35122315 name=btn_press arg=37
+TEL;35;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=3.0
+EVT t_us=35373372 name=btn_press arg=25
+EVT t_us=35639355 name=btn_press arg=66
+EVT t_us=36304478 name=btn_press arg=39
+TEL;36;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.4
+EVT t_us=36915032 name=btn_press arg=89
+EVT t_us=37320220 name=btn_press arg=24
+TEL;37;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.9
+EVT t_us=37852563 name=btn_press arg=1076
+EVT t_us=38129514 name=btn_press arg=50
+TEL;38;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.6
+EVT t_us=38748838 name=btn_press arg=1063
+EVT t_us=39014393 name=btn_press arg=68
+TEL;39;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.5
+EVT t_us=39514439 name=btn_press arg=85
+EVT t_us=39993625 name=btn_press arg=93
+TEL;40;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.5
+EVT t_us=40468972 name=btn_press arg=1110
+EVT t_us=40793399 name=btn_press arg=28
+EVT t_us=41062275 name=btn_press arg=87
+TEL;41;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.6
+EVT t_us=41728448 name=btn_press arg=108
+EVT t_us=42149329 name=btn_press arg=22
+TEL;42;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.9
+EVT t_us=42645939 name=btn_press arg=1036
+EVT t_us=42857732 name=btn_press arg=1056
+EVT t_us=43163585 name=btn_press arg=37
+TEL;43;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.6
+EVT t_us=43833609 name=btn_press arg=46
+TEL;44;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.9
+EVT t_us=44374545 name=btn_press arg=48
+EVT t_us=44668429 name=btn_press arg=105
+EVT t_us=45128934 name=btn_press arg=67
+TEL;45;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.1
+EVT t_us=45415863 name=btn_press arg=97
+EVT t_us=46035687 name=btn_press arg=60
+EVT t_us=46292162 name=btn_press arg=46
+TEL;46;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=3.1
+EVT t_us=46865264 name=btn_press arg=1036
+TEL;47;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=3.0
+EVT t_us=47394331 name=btn_press arg=43
+EVT t_us=47924639 name=btn_press arg=1033
+TEL;48;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.0
+EVT t_us=48460586 name=btn_press arg=41
+EVT t_us=48722748 name=btn_press arg=92
+EVT t_us=49245094 name=btn_press arg=108
+TEL;49;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.5
+EVT t_us=49726363 name=btn_press arg=1076
+EVT t_us=49923153 name=btn_press arg=1078
+EVT t_us=50313703 name=btn_press arg=1113
+TEL;50;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=3.0
+EVT t_us=50662876 name=btn_press arg=88
+EVT t_us=50897238 name=btn_press arg=81
+TEL;51;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.8
+EVT t_us=51559110 name=btn_press arg=23

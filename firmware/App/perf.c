@@ -13,6 +13,9 @@ void perf_reset(perf_stat_t *s)
 
 void perf_add(perf_stat_t *s, uint32_t cyc)
 {
+  /* Інтервал ≥ 2^31 тактів (44.7 с) у цій прошивці можливий лише як «крок назад»
+   * лічильника — не змішуємо його зі статистикою, а рахуємо окремо (поле bad=). */
+  if (cyc & 0x80000000u) { s->bad++; return; }
   if (s->count == 0 || cyc < s->min) s->min = cyc;
   if (cyc > s->max) s->max = cyc;
   s->sum += cyc;
@@ -51,9 +54,11 @@ int perf_format(char *buf, unsigned len, const perf_stat_t *s, uint32_t cpu_mhz)
 {
   char a[16], b[16], c[16];
   uint32_t avg = s->count ? div64_32(s->sum, s->count) : 0;
-  return snprintf(buf, len, "STAT name=%s n=%lu min_us=%s avg_us=%s max_us=%s\r\n", s->name,
-                  (unsigned long)s->count, us10(a, cyc_to_us10((int32_t)s->min, cpu_mhz)),
-                  us10(b, cyc_to_us10((int32_t)avg, cpu_mhz)), us10(c, cyc_to_us10((int32_t)s->max, cpu_mhz)));
+  int n = snprintf(buf, len, "STAT name=%s n=%lu min_us=%s avg_us=%s max_us=%s", s->name,
+                   (unsigned long)s->count, us10(a, cyc_to_us10((int32_t)s->min, cpu_mhz)),
+                   us10(b, cyc_to_us10((int32_t)avg, cpu_mhz)), us10(c, cyc_to_us10((int32_t)s->max, cpu_mhz)));
+  if (s->bad) n += snprintf(buf + n, len - (unsigned)n, " bad=%lu", (unsigned long)s->bad);
+  return n + snprintf(buf + n, len - (unsigned)n, "\r\n");
 }
 
 void jit_init(perf_jit_t *j, const char *name, uint32_t period_cyc)
