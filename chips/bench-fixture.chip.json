@@ -1,0 +1,6 @@
+{
+  "name": "LR3 bench fixture (button stimulus + I2C fault)",
+  "author": "LR3",
+  "pins": ["STIM_EN", "STIM", "FAULT", "SDA", "VCC", "GND"],
+  "controls": []
+}

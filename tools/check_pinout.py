@@ -32,8 +32,11 @@ EXPECT = {
     'SERVO_TILT': ('S_TIM3_CH2', 'servo_tilt:PWM'),
     'LED':        ('LED',        None),
     'BTN':        ('BTN',        'btn:1.l'),
-    'PROBE_ADC':  ('PROBE_ADC',  None),
-    'PROBE_LOOP': ('PROBE_LOOP', None),
+    'PROBE_LONG': ('PROBE_LONG', 'logic:D3'),
+    'PROBE_CTRL': ('PROBE_CTRL', 'logic:D0'),
+    'PROBE_EVT':  ('PROBE_EVT',  'logic:D1'),
+    'STIM_EN':    ('STIM_EN',    'fix:STIM_EN'),
+    'FAULT_SDA':  ('FAULT_SDA',  'fix:FAULT'),
 }
 
 

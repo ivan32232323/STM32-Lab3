@@ -16,7 +16,7 @@ import sys
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', 'firmware')
 LAYERS = ['Core', 'Platform', 'Devices', 'App']
 LIBC = {'stdint.h', 'stddef.h', 'stdbool.h', 'string.h', 'stdio.h', 'stdlib.h', 'math.h',
-        'errno.h', 'limits.h', 'stdarg.h', 'sys/stat.h', 'sys/times.h', 'time.h', 'signal.h'}
+        'errno.h', 'malloc.h', 'limits.h', 'stdarg.h', 'sys/stat.h', 'sys/times.h', 'time.h', 'signal.h'}
 
 # Що кожен шар має право включати. 'HAL' = заголовки ST (stm32*, *_hal*, cmsis, core_cm*)
 ALLOWED = {

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "author": "STM32 LR2 — Motion-Mirroring Teleoperator (pinout: docs/pinout.md)",
+  "author": "STM32 LR3 — Motion-Mirroring Teleoperator, super loop (pinout: docs/pinout.md)",
   "editor": "wokwi",
   "parts": [
     {
@@ -68,8 +68,22 @@
       "top": -190,
       "left": -330,
       "attrs": {
-        "channelNames": "SCL,SDA,SCK,MOSI,MISO,CS,PWM_PAN,UART_TX",
+        "channelNames": "CTRL,EVT,BTN,LONG,PWM_PAN,UART_TX,UART_RX,SDA",
         "bufferSize": "4000000"
+      }
+    },
+    {
+      "type": "chip-bench-fixture",
+      "id": "fix",
+      "top": 470,
+      "left": -120,
+      "attrs": {
+        "seed": "20261201",
+        "minGapMs": "150",
+        "maxGapMs": "650",
+        "pressMs": "40",
+        "bounceN": "3",
+        "bootHoldMs": "0"
       }
     }
   ],
@@ -219,51 +233,87 @@
       []
     ],
     [
-      "logic:D0",
-      "nucleo:D15",
+      "fix:VCC",
+      "nucleo:3V3.2",
+      "red",
+      []
+    ],
+    [
+      "fix:GND",
+      "nucleo:GND.1",
+      "black",
+      []
+    ],
+    [
+      "fix:STIM_EN",
+      "nucleo:A1",
+      "gold",
+      []
+    ],
+    [
+      "fix:FAULT",
+      "nucleo:A2",
+      "magenta",
+      []
+    ],
+    [
+      "fix:STIM",
+      "nucleo:D2",
       "green",
       []
     ],
     [
-      "logic:D1",
+      "fix:SDA",
       "nucleo:D14",
       "blue",
       []
     ],
     [
+      "logic:D0",
+      "nucleo:D8",
+      "orange",
+      []
+    ],
+    [
+      "logic:D1",
+      "nucleo:D7",
+      "purple",
+      []
+    ],
+    [
       "logic:D2",
-      "nucleo:D3",
-      "yellow",
+      "nucleo:D2",
+      "green",
       []
     ],
     [
       "logic:D3",
-      "nucleo:D6",
-      "cyan",
+      "nucleo:D10",
+      "yellow",
       []
     ],
     [
       "logic:D4",
-      "nucleo:D5",
-      "violet",
-      []
-    ],
-    [
-      "logic:D5",
-      "nucleo:D4",
-      "white",
-      []
-    ],
-    [
-      "logic:D6",
       "nucleo:D12",
       "orange",
       []
     ],
     [
-      "logic:D7",
+      "logic:D5",
       "nucleo:PA2",
       "gray",
+      []
+    ],
+    [
+      "logic:D6",
+      "nucleo:PA3",
+      "white",
+      []
+    ],
+    [
+      "logic:D7",
+      "nucleo:D14",
+      "blue",
       []
     ],
     [
