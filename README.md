@@ -5,6 +5,7 @@
 кожної задачі; сценарії S1–S3 і 6.2 запускаються з VS Code; реєстр обмежень і базова лінія для ЛР4.
 
 * Звіт: `docs/lab3-report.md` (`.docx`, `.pdf`)
+* Відеозвіт: https://drive.google.com/file/d/1i3IGxFZq4kdqQ7noJttFxO817AJAEeEf/view?usp=sharing
 * Результати: `docs/metrics/results.md` (згенеровано з логів `docs/metrics/run_*.log`)
 * Реєстр обмежень: `docs/limitations.md` · Базова лінія ЛР4: `docs/baseline-lab4.md` · Задачі: `docs/tasks.md`
 
