@@ -38,16 +38,20 @@ if paras and paras[0].style.name == 'Title':
     paras[0]._element.getparent().remove(paras[0]._element)     # дубль заголовка з YAML
 paras = doc.paragraphs
 right = False
+TITLE_GAP, AUTHOR_GAP, CITY_GAP = 150, 110, 140   # пт: титул на всю сторінку A4
 for p in paras:
     if p.style.name.startswith('Heading'):
         p.runs[0].add_break(WD_BREAK.PAGE) if False else None
         break
     t = p.text.strip()
+    if t.startswith('Лабораторна робота'):
+        p.paragraph_format.space_before = Pt(TITLE_GAP)       # назва роботи — посередині сторінки
     if t.startswith('Виконав'):
         right = True
+        p.paragraph_format.space_before = Pt(AUTHOR_GAP)
     if t.startswith('Київ'):
         right = False
-        p.paragraph_format.space_before = Pt(120)
+        p.paragraph_format.space_before = Pt(CITY_GAP)        # «Київ — рік» — внизу сторінки
     p.alignment = WD_ALIGN_PARAGRAPH.RIGHT if right else WD_ALIGN_PARAGRAPH.CENTER
     for r in p.runs:
         r.font.size = Pt(14)
